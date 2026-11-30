@@ -221,3 +221,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local TripPack database
+/trippack.sqlite3
+/trippack.sqlite3-*
