@@ -1,0 +1,43 @@
+name: Публикация документации
+
+on:
+    push:
+        branches:
+            - main
+
+permissions:
+    contents: read
+    pages: write
+    id-token: write
+
+jobs:
+    publish:
+        runs-on: ubuntu-latest
+
+        steps:
+          - name: Получение исходного кода
+            uses: actions/checkout@v6
+
+          - name: Настройка Python
+            uses: actions/setup-python@v6
+            with:
+                python-version: '3.12'
+
+          - name: Установка зависимостей
+            run: python -m pip install -r requirements.txt
+
+          - name: Генерация документации OpenAPI
+            run: python scripts/export_openapi.py
+
+          - name: Загрузка документации
+            uses: actions/upload-pages-artifact@v4
+            with:
+                path: ./docs
+
+          - name: Развёртывание документации
+            id: deployment
+            uses: actions/deploy-pages@v4
+
+        environment:
+            name: github-pages
+            url: ${{ steps.deployment.outputs.page_url }}
