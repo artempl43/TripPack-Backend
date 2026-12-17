@@ -28,15 +28,21 @@ def create_app(database_url: str | None = None) -> FastAPI:
     app = FastAPI(
         title="TripPack",
         version="1.0.0",
-        description="REST API для планирования поездок и сборов по списку. "
-                    "Для локальной учебной демонстрации разрешён CORS с любых источников без credentials.",
+        description="REST API для планирования поездок и сборов по списку.",
         lifespan=lifespan,
     )
     app.state.engine = engine
     app.add_middleware(
-        CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"],
-        allow_credentials=False,
-    )
+    CORSMiddleware,
+    allow_origins=[
+        "https://artempl43.github.io",
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+    ],
+    allow_methods=["GET", "POST", "PATCH", "DELETE"],
+    allow_headers=["Content-Type"],
+    allow_credentials=False,
+)
     app.include_router(trips.router, prefix="/api/v1")
     app.include_router(items.router, prefix="/api/v1")
 
